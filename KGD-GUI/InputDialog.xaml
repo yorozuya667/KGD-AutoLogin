@@ -1,0 +1,16 @@
+﻿<Window x:Class="KGD_GUI.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        Title="{Binding Title}">
+    <StackPanel Margin="16">
+        <TextBlock Text="{Binding Prompt}" Margin="0,0,0,6"/>
+        <TextBox x:Name="Text" Width="380" MinWidth="320" Margin="0,0,0,12"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="ОК" Width="90" Margin="0,0,8,0" IsDefault="True" Click="Ok_Click"/>
+            <Button Content="Отмена" Width="90" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

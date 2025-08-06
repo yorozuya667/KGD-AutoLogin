@@ -1,0 +1,69 @@
+﻿<Window x:Class="KGD_GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="КГД - Вход в кабинет по одной кнопке"
+        Width="780" Height="520" MinWidth="700" MinHeight="420">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Профили" FontWeight="Bold" Grid.ColumnSpan="2"/>
+
+        <ListBox x:Name="ProfilesList"
+             Grid.Row="1" Grid.Column="0" Margin="0,8,8,8"
+             DisplayMemberPath="Name"
+             MouseDoubleClick="ProfilesList_MouseDoubleClick">
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Переименовать…" Click="Rename_Click"/>
+                    <MenuItem Header="Сменить файл ЭЦП…" Click="ChangeCert_Click"/>
+                    <Separator/>
+                    <MenuItem Header="Удалить" Click="Delete_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,8,0,8">
+            <Button Content="Добавить…" Margin="0,0,0,8" Click="Add_Click"/>
+            <Button Content="Сменить пароль…" Margin="0,0,0,8" Click="ChangePass_Click"/>
+            <Button Content="Переименовать…" Margin="0,0,0,8" Click="Rename_Click"/>
+            <Button Content="Сменить файл ЭЦП…" Margin="0,0,0,8" Click="ChangeCert_Click"/>
+            <Separator/>
+            <Button Content="Войти" FontWeight="Bold" Click="Login_Click"/>
+        </StackPanel>
+
+        <!-- статус короткий, однострочный -->
+        <CheckBox x:Name="RememberBox" Grid.Row="2" Grid.Column="0"
+          Content="Запоминать пароль" IsChecked="True"/>
+
+        <TextBlock x:Name="Status" Grid.Row="2" Grid.Column="1"
+           TextAlignment="Right" VerticalAlignment="Center"
+           TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+
+        <!-- ЖУРНАЛ ТОЛЬКО ЗДЕСЬ -->
+        <Expander x:Name="LogExpander"
+          Grid.Row="3" Grid.ColumnSpan="2"
+          Header="Журнал (для поддержки)"
+          IsExpanded="False">
+            <Border Margin="0,6,0,0">
+                <TextBox x:Name="LogBox"
+             IsReadOnly="True"
+             TextWrapping="NoWrap"
+             VerticalScrollBarVisibility="Auto"
+             HorizontalScrollBarVisibility="Auto"
+             MaxHeight="160"
+             KeyboardNavigation.IsTabStop="False"/>
+            </Border>
+        </Expander>
+
+
+    </Grid>
+</Window>
