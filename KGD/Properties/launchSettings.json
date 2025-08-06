@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "KGD": {
+      "commandName": "Project",
+      "commandLineArgs": "--setup"
+    }
+  }
+}
